@@ -15,6 +15,8 @@ jobs:
 
       - name: Set up Android SDK and NDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install NDK and CMake
         run: |
@@ -29,17 +31,17 @@ jobs:
 
       - name: Configure ARM64 native engine
         run: |
-          cmake -S third_party/stable-diffusion.cpp -B build-engine -G Ninja \
-            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/27.2.12479018/build/cmake/android.toolchain.cmake" \
-            -DANDROID_ABI=arm64-v8a \
-            -DANDROID_PLATFORM=android-28 \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
-            -DSD_BUILD_SHARED_LIBS=ON \
-            -DSD_OPENSSL=OFF \
-            -DSD_BUILD_EXAMPLES=OFF \
-            -DSD_BUILD_PCH=OFF \
-            -DSD_OPENCL=OFF \
+          cmake -S third_party/stable-diffusion.cpp -B build-engine -G Ninja \\
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/27.2.12479018/build/cmake/android.toolchain.cmake" \\
+            -DANDROID_ABI=arm64-v8a \\
+            -DANDROID_PLATFORM=android-28 \\
+            -DCMAKE_BUILD_TYPE=Release \\
+            -DCMAKE_POSITION_INDEPENDENT_CODE=ON \\
+            -DSD_BUILD_SHARED_LIBS=ON \\
+            -DSD_OPENSSL=OFF \\
+            -DSD_BUILD_EXAMPLES=OFF \\
+            -DSD_BUILD_PCH=OFF \\
+            -DSD_OPENCL=OFF \\
             -DGGML_OPENMP=OFF
 
       - name: Compile native engine
@@ -48,7 +50,7 @@ jobs:
       - name: Package ARM64 engine library
         run: |
           mkdir -p engine-artifact/arm64-v8a
-          find build-engine -type f -name "libstable-diffusion.so" -exec cp {} engine-artifact/arm64-v8a/ \;
+          find build-engine -type f -name "libstable-diffusion.so" -exec cp {} engine-artifact/arm64-v8a/ \\;
           test -f engine-artifact/arm64-v8a/libstable-diffusion.so
           cp third_party/stable-diffusion.cpp/LICENSE engine-artifact/LICENSE-stable-diffusion.cpp
 
