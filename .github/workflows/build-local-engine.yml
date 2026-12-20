@@ -61,3 +61,31 @@ jobs:
           path: engine-artifact/
           if-no-files-found: error
           retention-days: 30
+
+      - name: Prepare Android build with local engine
+        run: |
+          mkdir -p app/src/main/jniLibs/arm64-v8a
+          cp engine-artifact/arm64-v8a/libstable-diffusion.so app/src/main/jniLibs/arm64-v8a/
+          ls -lh app/src/main/jniLibs/arm64-v8a/libstable-diffusion.so
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK with packaged ARM64 engine
+        run: gradle :app:assembleDebug
+
+      - name: Upload APK with local engine
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALAA-AI-VIDEO-MAKER-with-local-engine
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
