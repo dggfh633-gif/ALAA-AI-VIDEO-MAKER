@@ -34,6 +34,17 @@ private val Blue = Color(0xFF1976D2)
 private val Navy = Color(0xFF0A2855)
 private val Pale = Color(0xFF4FC3F7)
 
+private object LocalEngine {
+    val loadStatus: String = try {
+        System.loadLibrary("stable-diffusion")
+        "مكتبة محرك الذكاء الاصطناعي موجودة وتم تحميلها على الجهاز."
+    } catch (e: UnsatisfiedLinkError) {
+        "تعذر تحميل مكتبة المحرك: " + (e.message ?: "مكتبة غير متوافقة")
+    } catch (e: Exception) {
+        "المحرك غير متاح حالياً: " + (e.message ?: "خطأ غير معروف")
+    }
+}
+
 private object Cloud {
     private fun request(path: String, method: String, body: JSONObject? = null, token: String? = null, prefer: String? = null): String {
         val conn = (URL("$SUPABASE_URL$path").openConnection() as HttpURLConnection)
@@ -177,6 +188,13 @@ private fun StudioScreen() {
                             Icon(Icons.Default.Movie, null, tint = Pale, modifier = Modifier.size(34.dp))
                             Text("استوديو صناعة الفيديو", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                             Text("الحساب: ${email}", color = Color.White.copy(alpha = .85f))
+                        }
+                    }
+                    Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(14.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("حالة المحرك المحلي", color = Navy, fontWeight = FontWeight.Bold)
+                            Text(LocalEngine.loadStatus, color = Color(0xFF526579), fontSize = 13.sp)
+                            Text("تحميل المكتبة لا يعني أن توليد الصور أصبح جاهزاً؛ ما زال يلزم إعداد نموذج متوافق وربط واجهة التوليد.", color = Color(0xFF526579), fontSize = 12.sp)
                         }
                     }
                     Text("وصف الفيديو", color = Navy, fontWeight = FontWeight.Bold, fontSize = 18.sp)
