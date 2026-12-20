@@ -50,7 +50,7 @@ jobs:
       - name: Package ARM64 engine library
         run: |
           mkdir -p engine-artifact/arm64-v8a
-          find build-engine -type f -name "libstable-diffusion.so" -exec cp {} engine-artifact/arm64-v8a/ \\;
+          cp build-engine/bin/libstable-diffusion.so engine-artifact/arm64-v8a/
           test -f engine-artifact/arm64-v8a/libstable-diffusion.so
           cp third_party/stable-diffusion.cpp/LICENSE engine-artifact/LICENSE-stable-diffusion.cpp
 
