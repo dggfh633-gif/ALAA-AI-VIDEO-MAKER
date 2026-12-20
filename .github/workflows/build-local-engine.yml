@@ -31,17 +31,17 @@ jobs:
 
       - name: Configure ARM64 native engine
         run: |
-          cmake -S third_party/stable-diffusion.cpp -B build-engine -G Ninja \\
-            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/27.2.12479018/build/cmake/android.toolchain.cmake" \\
-            -DANDROID_ABI=arm64-v8a \\
-            -DANDROID_PLATFORM=android-28 \\
-            -DCMAKE_BUILD_TYPE=Release \\
-            -DCMAKE_POSITION_INDEPENDENT_CODE=ON \\
-            -DSD_BUILD_SHARED_LIBS=ON \\
-            -DSD_OPENSSL=OFF \\
-            -DSD_BUILD_EXAMPLES=OFF \\
-            -DSD_BUILD_PCH=OFF \\
-            -DSD_OPENCL=OFF \\
+          cmake -S third_party/stable-diffusion.cpp -B build-engine -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/27.2.12479018/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-28 \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+            -DSD_BUILD_SHARED_LIBS=ON \
+            -DSD_OPENSSL=OFF \
+            -DSD_BUILD_EXAMPLES=OFF \
+            -DSD_BUILD_PCH=OFF \
+            -DSD_OPENCL=OFF \
             -DGGML_OPENMP=OFF
 
       - name: Compile native engine
