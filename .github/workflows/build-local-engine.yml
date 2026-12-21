@@ -68,6 +68,12 @@ jobs:
           cp engine-artifact/arm64-v8a/libstable-diffusion.so app/src/main/jniLibs/arm64-v8a/
           ls -lh app/src/main/jniLibs/arm64-v8a/libstable-diffusion.so
 
+      - name: Prepare JNI bridge headers
+        run: |
+          mkdir -p app/src/main/cpp/include
+          cp third_party/stable-diffusion.cpp/include/stable-diffusion.h app/src/main/cpp/include/
+          test -f app/src/main/cpp/include/stable-diffusion.h
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
