@@ -219,7 +219,7 @@ private fun StudioScreen() {
                             "تم تحميل مشاريع حسابك"
                         }
                     }, modifier = Modifier.fillMaxWidth()) { Text("مشاريعي السحابية") }
-                    Text("التوليد بالذكاء الاصطناعي لم يُفعّل بعد؛ هذه النسخة تضيف الحساب والحفظ السحابي.", color = Color(0xFF526579), fontSize = 12.sp)
+                    LocalImagePanel()
                 }
                 "characters" -> {
                     Text("بطاقة الشخصية", color = Navy, fontSize = 21.sp, fontWeight = FontWeight.Bold)
