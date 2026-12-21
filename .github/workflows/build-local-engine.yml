@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - ".github/workflows/build-local-engine.yml"
+      - "app/src/main/java/com/alaa/aivideomaker/*.kt"
+      - "app/src/main/cpp/**"
 
 jobs:
   build-engine:
